@@ -31,6 +31,8 @@ Bundle ID  com.example.stock
 
 从仓库下载 [ipa_info.py](ipa_info.py)，在文件所在目录打开终端。需要 Python 3.10 或以上版本，使用标准库，无需安装依赖。在 Windows 上可把下面的 `python3` 换成 `py -3`。
 
+> **不想安装 Python 环境？** 可直接使用纯前端浏览器版 **[IPA 在线解析工具（绝不上传文件）](https://signikun.com/tools/ipa-parser/)**，按需本地读取 ZIP 目录，毫秒提取 Bundle ID、Team Name、企业签/超级签 UDID 数量、APNs 推送权限与描述文件到期天数；掉签报错可使用 **[苹果证书掉签排查诊断器](https://signikun.com/tools/cert-check/)**。
+
 | 想做的事 | 命令 |
 | --- | --- |
 | 查看一个包 | `python3 ipa_info.py "Demo App.ipa"` |
@@ -59,7 +61,12 @@ JSON 对比结果中，`before` 和 `after` 是两份元数据，`changed` 列�
 
 ## 维护与反馈
 
-由 [将军苹果签名（Signikun）](https://signikun.com/?utm_source=github&utm_medium=referral&utm_campaign=ios_signing_guide) 维护。维护方提供商业 iOS 签名与测试支持，本工具可独立在本地使用。项目与 Apple 无隶属关系。
+由 [将军苹果签名（Signikun）](https://signikun.com/) 维护（[繁體中文專區 / 台灣香港](https://signikun.com/zh-hant/)）。维护方提供商业 iOS 签名与测试支持，本工具可独立在本地使用。项目与 Apple 无隶属关系。
+
+常用在线参考与免费工具：
+- 免费本地工具：[IPA 在线解析工具](https://signikun.com/tools/ipa-parser/) · [苹果证书掉签排查诊断器](https://signikun.com/tools/cert-check/)
+- 选型与价格指南：[苹果企业签名](https://signikun.com/enterprise/) · [iOS 超级签名 V2/V3](https://signikun.com/super-sign/) · [2026 苹果签名价格参考表](https://signikun.com/pricing/) · [TestFlight 外测](https://signikun.com/tf/)
+- 高频避坑专题：[App Store 4.3/2.1 被拒替代方案](https://signikun.com/app-store-rejected/) · [iOS 18/26 开发者模式开启](https://signikun.com/guide/ios-developer-mode/) · [掉签保留数据覆盖安装](https://signikun.com/guide/keep-data-after-revoke/)
 
 反馈工具问题时，请提供 Python 版本、操作系统、脱敏后的报错和最小复现步骤。请勿在公开 Issue 中上传业务 IPA、描述文件、证书、私钥、完整 UDID、内部下载链接或账号凭据。
 
