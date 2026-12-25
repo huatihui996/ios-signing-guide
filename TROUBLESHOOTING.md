@@ -36,5 +36,14 @@
 
 公开分享前，隐去邮箱、设备标识、客户名称和下载地址。仅需复现工具问题时，请使用[测试用例构造的模拟数据](test_ipa_info.py)。
 
+## 延伸排查教程与在线工具
+
+- [苹果证书掉签排查诊断工具（按报错秒查原因）](https://signikun.com/tools/cert-check/)
+- [IPA 在线解析工具（免上传查 Bundle ID 与证书到期日）](https://signikun.com/tools/ipa-parser/)
+- [苹果签名掉签数据会丢吗？无损覆盖安装保留数据指南](https://signikun.com/guide/keep-data-after-revoke/)
+- [iOS 18 / 26 找不到开发者模式怎么开启](https://signikun.com/guide/ios-developer-mode/)
+- [iPhone 提示「未受信任的企业级开发者」4 步解决](https://signikun.com/guide/untrusted-developer/)
+- [社交软件内置浏览器装不上？转 Safari 打开方法](https://signikun.com/guide/social-app-link-cannot-install/)
+
 [回到本地 IPA 工具](README.md) · [查看 Apple TestFlight 帮助](https://developer.apple.com/testflight/)
 
