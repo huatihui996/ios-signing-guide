@@ -4,6 +4,10 @@
 
 [分发方式怎么选](GUIDE.md) · [安装失败排查](TROUBLESHOOTING.md) · [交付验收清单](CHECKLIST.md)
 
+## 技术实验 · Bundle ID 与发布身份
+
+[com.apple 到底说明了什么？](BUNDLE_ID_LAB.md) 通过 60 组本地黑盒对照，复现旧接口的信息丢失，比较前缀与分段判断。运行 python3 ipa_info.py --identity Example.ipa 可查看单包声明，工具不验证 Apple 身份。[查看测试代码](test_identity.py)
+
 ## 先看一个例子
 
 同一款仓储 App 升级后，iOS 16 的测试机装不上，iOS 17 的设备正常。把上次成功安装的包放在前面，新包放在后面。
@@ -69,4 +73,3 @@ JSON 对比结果中，`before` 和 `after` 是两份元数据，`changed` 列�
 - 高频避坑专题：[App Store 4.3/2.1 被拒替代方案](https://signikun.com/app-store-rejected/) · [iOS 18/26 开发者模式开启](https://signikun.com/guide/ios-developer-mode/) · [掉签保留数据覆盖安装](https://signikun.com/guide/keep-data-after-revoke/)
 
 反馈工具问题时，请提供 Python 版本、操作系统、脱敏后的报错和最小复现步骤。请勿在公开 Issue 中上传业务 IPA、描述文件、证书、私钥、完整 UDID、内部下载链接或账号凭据。
-
