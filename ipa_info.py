@@ -32,7 +32,7 @@ def field(info, key):
     return None
 
 
-def read_ipa(path):
+def read_ipa(path, *, identity=False):
     """Return selected metadata only. Never extract or execute the app."""
     with zipfile.ZipFile(path) as archive:
         candidates = [x for x in archive.infolist() if MAIN_INFO.fullmatch(x.filename)]
@@ -59,6 +59,8 @@ def read_ipa(path):
         raise ValueError("无法解析主应用 Info.plist。") from exc
     if not isinstance(info, dict):
         raise ValueError("主应用 Info.plist 顶层应为字典。")
+    if identity:
+        return identity_report(info, present)
     return {
         "name": field(info, "CFBundleDisplayName") or field(info, "CFBundleName"),
         "bundle_id": field(info, "CFBundleIdentifier"),
@@ -66,6 +68,39 @@ def read_ipa(path):
         "build": field(info, "CFBundleVersion"),
         "minimum_os": field(info, "MinimumOSVersion"),
         "profile_present": present,
+    }
+
+
+def identity_report(info, present):
+    """Classify a literal namespace. No profile decoding or signer attribution."""
+    key = "CFBundleIdentifier"
+    raw = info.get(key)
+    state = "missing"
+    scope = "unclassified"
+    if key in info:
+        if not isinstance(raw, str):
+            state = "wrong_type"
+        elif not raw:
+            state = "empty"
+        elif not re.fullmatch(r"[A-Za-z0-9.-]+", raw):
+            state = "outside_charset"
+        elif any(not part for part in raw.split(".")):
+            state = "empty_segment"
+        else:
+            state = "comparable"
+            parts = raw.lower().split(".")
+            if parts[:2] != ["com", "apple"]:
+                scope = "other"
+            else:
+                scope = "root" if len(parts) == 2 else "descendant"
+    return {
+        "declared_id": raw if isinstance(raw, str) else None,
+        "input_type": type(raw).__name__ if key in info else "missing",
+        "state": state,
+        "namespace": scope,
+        "profile_present": present,
+        "signature_check": "not_performed",
+        "apple_authorship": "undetermined",
     }
 
 
@@ -83,13 +118,17 @@ def main(argv=None):
     parser.add_argument("ipa", type=Path, help="待检查的 IPA 或旧版 IPA")
     parser.add_argument("new", type=Path, nargs="?", help="需要对比的新版 IPA")
     parser.add_argument("--json", action="store_true", help="输出 JSON")
+    parser.add_argument("--identity", action="store_true",
+                        help="单包声明分析，输出 JSON，不验证签名或 Apple 身份。")
     args = parser.parse_args(argv)
+    if args.identity and args.new is not None:
+        parser.error("--identity 仅分析单个文件。")
     reports = []
     for i, path in enumerate([args.ipa, args.new], 1):
         if path is None:
             continue
         try:
-            reports.append(read_ipa(path))
+            reports.append(read_ipa(path, identity=args.identity))
         except (OSError, zipfile.BadZipFile, zlib.error, EOFError,
                 ValueError, NotImplementedError, RuntimeError) as exc:
             if isinstance(exc, ValueError) and not isinstance(exc, UnicodeError):
@@ -98,6 +137,10 @@ def main(argv=None):
                 reason = "请检查文件权限、路径和 ZIP 完整性。"
             print(f"第 {i} 个文件读取失败。{reason}", file=sys.stderr)
             return 2
+
+    if args.identity:
+        print(json.dumps(reports[0], ensure_ascii=True, indent=2))
+        return 0
 
     old, new = reports[0], reports[-1]
     changed = [k for k in LABELS if old[k] != new[k]]
