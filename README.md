@@ -4,6 +4,10 @@
 
 [分发方式怎么选](GUIDE.md) · [安装失败排查](TROUBLESHOOTING.md) · [交付验收清单](CHECKLIST.md)
 
+## 装机测试 · 个人签与企业签
+
+[苹果个人签和企业签装机测试分析](INSTALL_TEST.md) 对照免费 Personal Team、付费 Ad Hoc 和企业 In-House，分别记录安装、首次启动和业务操作。附真机测试表、可运行的统计脚本与模拟算例。
+
 ## 技术实验 · Bundle ID 与发布身份
 
 [com.apple 到底说明了什么？](BUNDLE_ID_LAB.md) 通过 60 组本地黑盒对照，复现旧接口的信息丢失，比较前缀与分段判断。运行 python3 ipa_info.py --identity Example.ipa 可查看单包声明，工具不验证 Apple 身份。[查看测试代码](test_identity.py)
